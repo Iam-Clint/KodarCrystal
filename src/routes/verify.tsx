@@ -1,4 +1,6 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { fallback, zodValidator } from '@tanstack/zod-adapter';
+import { z } from 'zod';
 import { motion, useAnimationControls, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -11,6 +13,7 @@ import { signIn } from '@/lib/auth';
 import { toast } from 'sonner';
 
 export const Route = createFileRoute('/verify')({
+  validateSearch: zodValidator(z.object({ from: fallback(z.string(), '').default(''), email: fallback(z.string(), '').default('') })),
   head: () => ({ meta: [
     { title: 'Verify your email — Crystal.dev' },
     { name: 'description', content: 'Confirm your email with a six-digit code to begin building with Crystal.' },
@@ -36,6 +39,7 @@ function DigitBounce({ pulse, delay, children }: { pulse: number; delay: number;
 
 function VerifyPage() {
   const navigate = useNavigate();
+  const { from } = Route.useSearch();
   const reduced = useReducedMotion();
   const [digits, setDigits] = useState<string[]>(Array(6).fill(''));
   const [pulses, setPulses] = useState<number[]>(Array(6).fill(0));
@@ -63,9 +67,16 @@ function VerifyPage() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     if (phase === 'converge') timer = setTimeout(() => setPhase('success'), 700);
     if (phase === 'success') timer = setTimeout(() => setPhase('exit'), 950);
-    if (phase === 'exit') timer = setTimeout(() => { signIn(); void navigate({ to: '/dashboard' }); }, 250);
+    if (phase === 'exit') timer = setTimeout(() => {
+      if (from === 'reset') {
+        void navigate({ to: '/reset-password' });
+        return;
+      }
+      signIn();
+      void navigate({ to: '/builder' });
+    }, 250);
     return () => { if (timer) clearTimeout(timer); };
-  }, [phase, navigate]);
+  }, [phase, navigate, from]);
   const updateDigit = (index: number, value: string) => {
     const digit = value.replace(/\D/g, '').slice(-1);
     setError(false); setPasted(false);
@@ -88,7 +99,7 @@ function VerifyPage() {
   return <main className="auth-flow relative flex min-h-[calc(100dvh-3.5rem)] items-center justify-center overflow-hidden px-4 py-10">
     <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" />
     <motion.div variants={cardVariants} initial="hidden" animate={phase === 'exit' ? 'exit' : 'show'} className={authCardClass}>
-      <div className="text-center"><CrystalLogo className="mx-auto h-9 w-9" /><h1 className="mt-4 text-3xl">Check your inbox</h1><p className="mt-2 text-sm text-muted-foreground">We sent a 6-digit code to your email.</p></div>
+      <div className="text-center"><CrystalLogo className="mx-auto h-9 w-9" /><h1 className="mt-4 text-3xl">Check your inbox</h1><p className="mt-2 text-sm text-muted-foreground">{from === 'reset' ? 'Enter the code we sent to verify your identity.' : 'We sent a 6-digit code to your email.'}</p></div>
       <div className="relative mt-8 flex h-28 items-center justify-center">
         {(phase === 'input' || phase === 'converge') && <motion.div ref={rowRef} variants={shakeVariants} animate={shake} className="grid w-full max-w-[328px] grid-cols-6 gap-2" onPaste={pasteCode}>
           {digits.map((digit, i) => <motion.div key={i} animate={{ x: phase === 'converge' && !reduced ? (2.5 - i) * stride : 0, opacity: phase === 'converge' ? 0 : 1 }} transition={{ x: { duration: 0.4, ease: 'easeIn' }, opacity: { delay: 0.4, duration: 0.3 } }}>

@@ -28,3 +28,22 @@ export function signOut() {
     /* ignore */
   }
 }
+
+const BUILT_KEY = "crystal:built";
+
+export function hasBuiltBefore(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(BUILT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function markBuilt() {
+  try {
+    window.localStorage.setItem(BUILT_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+}

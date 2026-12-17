@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -56,10 +57,9 @@ function Pricing() {
 
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         {plans.map((p, i) => (
-          <motion.div
-            key={p.name}
-            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
-            className={`surface relative rounded-2xl p-6 ${p.featured ? "ring-2 ring-rose-300 shadow-[var(--shadow-elevated)]" : ""}`}
+          <Reveal key={p.name} delay={i * 0.08}>
+          <div
+            className={`card-lift surface relative rounded-2xl p-6 ${p.featured ? "ring-2 ring-rose-300 shadow-[var(--shadow-elevated)]" : ""}`}
           >
             {p.featured && (
               <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-[var(--gradient-brand)] px-2.5 py-0.5 text-[10px] font-medium text-white">
@@ -86,7 +86,8 @@ function Pricing() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
+          </Reveal>
         ))}
       </div>
 

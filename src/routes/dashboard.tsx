@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import { AuthGate } from "@/components/AuthGate";
-import { motion } from "framer-motion";
 import { useMemo, useState, useCallback } from "react";
 import {
   Sparkles, FolderKanban, Activity, Zap, Search, Bell, Plus, ArrowUpRight, TrendingUp,
@@ -10,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ProjectIntakeDialog } from "@/components/ProjectIntakeDialog";
 import { ProjectCard, type Project } from "@/components/ProjectCard";
+import { Reveal } from "@/components/Reveal";
 import { MCPConnections } from "@/components/MCPConnections";
 import { stats, recentProjects, activity } from "@/lib/mock-data";
 import { signOut } from "@/lib/auth";
@@ -177,7 +177,7 @@ function Dashboard() {
         <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:flex sm:justify-between">
           <div className="min-w-0">
             <div className="text-xs text-muted-foreground">{today}</div>
-            <h1 className="mt-1 font-display text-2xl sm:text-3xl">Welcome back, <em className="italic gradient-text">there</em></h1>
+            <Reveal><h1 className="mt-1 font-display text-2xl sm:text-3xl">Welcome back, <em className="italic gradient-text">there</em></h1></Reveal>
           </div>
           <Button className="btn-brand min-h-11" onClick={() => setIntakeOpen(true)}><Plus className="mr-1 h-4 w-4" /> New project</Button>
         </div>
@@ -186,11 +186,8 @@ function Dashboard() {
           {stats.map((s, i) => {
             const Icon = iconMap[s.icon as keyof typeof iconMap];
             return (
-              <motion.div
-                key={s.label}
-                initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                className="surface rounded-xl p-4"
-              >
+              <Reveal key={s.label} delay={i * 0.04}>
+              <div className="surface rounded-xl p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex h-8 w-8 items-center justify-center rounded-md bg-secondary">
                     <Icon className="h-4 w-4 text-rose-500" />
@@ -199,7 +196,8 @@ function Dashboard() {
                 </div>
                 <div className="mt-3 font-display text-3xl">{s.value}</div>
                 <div className="mt-0.5 text-xs text-muted-foreground">{s.label}</div>
-              </motion.div>
+              </div>
+              </Reveal>
             );
           })}
         </div>
@@ -219,14 +217,15 @@ function Dashboard() {
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 {projects.map((p, i) => (
-                  <ProjectCard
-                    key={p.id}
-                    p={p}
-                    i={i}
-                    onUpdate={updateProject}
-                    onDuplicate={duplicateProject}
-                    onDelete={deleteProject}
-                  />
+                  <Reveal key={p.id} delay={i * 0.06}>
+                    <ProjectCard
+                      p={p}
+                      i={i}
+                      onUpdate={updateProject}
+                      onDuplicate={duplicateProject}
+                      onDelete={deleteProject}
+                    />
+                  </Reveal>
                 ))}
               </div>
             )}

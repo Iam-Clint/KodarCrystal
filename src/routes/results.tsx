@@ -13,7 +13,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/results")({
   head: () => ({
     meta: [
-      { title: "Generated app — Crystal.dev" },
+      { title: "Results — Crystal.dev" },
       { name: "description", content: "Your AI-generated app concept, mockups, branding and exports — ready to ship." },
       { property: "og:title", content: "Generated app — Crystal.dev" },
       { property: "og:description", content: "Your AI-generated app concept, mockups, branding and exports — ready to ship." },

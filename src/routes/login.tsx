@@ -5,7 +5,7 @@ import { Mail, Lock, ArrowRight, Loader2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CrystalLogo } from "@/components/Navbar";
 import { OAuthButtons } from "@/components/OAuthButtons";
-import { signIn } from "@/lib/auth";
+import { hasBuiltBefore, signIn } from "@/lib/auth";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import {
@@ -50,7 +50,7 @@ function LoginPage() {
     setLoading(true);
     setTimeout(() => {
       signIn();
-      navigate({ to: "/dashboard" });
+      navigate({ to: hasBuiltBefore() ? "/dashboard" : "/builder" });
     }, 900);
   };
 

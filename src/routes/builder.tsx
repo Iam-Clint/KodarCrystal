@@ -10,6 +10,8 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Sparkles, Wand2, Save, ChevronRight, Loader2, ArrowRight, CornerDownLeft, Hammer, NotebookPen, Gauge, Feather } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { categories, promptSuggestions, generatedPages, generatedPalette, generatedFeatures } from "@/lib/mock-data";
+import { markBuilt } from "@/lib/auth";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/builder")({
   validateSearch: zodValidator(z.object({ prompt: fallback(z.string(), "").default(""), style: fallback(z.string(), "").default(""), effort: fallback(z.string(), "medium").default("medium"), name: fallback(z.string(), "").default(""), visibility: fallback(z.string(), "private").default("private"), appType: fallback(z.string(), "").default(""), mode: fallback(z.string(), "build").default("build") })),
@@ -70,7 +72,7 @@ function Builder() {
 
   const runBuild = () => {
     setGenerating(true);
-    setTimeout(() => { setGenerating(false); toast.success("Build complete — preview ready"); }, 1600);
+    setTimeout(() => { setGenerating(false); markBuilt(); toast.success("Build complete — preview ready"); }, 1600);
   };
   const generate = () => {
     if (!prompt.trim()) return;
@@ -133,10 +135,12 @@ function Builder() {
   return (
     <div className="blueprint-builder mx-auto mt-8 max-w-7xl px-4 pb-16">
       <Link to="/dashboard" className="mb-3 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">← Dashboard</Link>
-      <div className="mb-6">
-        <div className="text-xs uppercase tracking-widest text-muted-foreground">Builder</div>
-        <h1 className="mt-1 font-display text-3xl md:text-4xl">Describe what you want to build</h1>
-      </div>
+      <Reveal>
+        <div className="mb-6">
+          <div className="text-xs uppercase tracking-widest text-muted-foreground">Builder</div>
+          <h1 className="mt-1 font-display text-3xl md:text-4xl">Describe what you want to build</h1>
+        </div>
+      </Reveal>
 
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-5">
@@ -356,11 +360,13 @@ const TemplateStrip = memo(function TemplateStrip() {
     <div>
       <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Templates</div>
       <div className="scrollbar-thin flex gap-3 overflow-x-auto pb-2">
-        {templates.map((t) => (
-          <motion.div whileHover={{ y: -3 }} key={t.name} className="surface shrink-0 cursor-pointer rounded-xl p-2">
-            <div className={`h-20 w-36 rounded-lg bg-gradient-to-br ${t.color}`} />
-            <div className="mt-2 px-1 text-xs font-medium">{t.name}</div>
-          </motion.div>
+        {templates.map((t, i) => (
+          <Reveal key={t.name} delay={i * 0.05} className="shrink-0">
+            <div className="card-lift surface shrink-0 cursor-pointer rounded-xl p-2">
+              <div className={`h-20 w-36 rounded-lg bg-gradient-to-br ${t.color}`} />
+              <div className="mt-2 px-1 text-xs font-medium">{t.name}</div>
+            </div>
+          </Reveal>
         ))}
       </div>
     </div>

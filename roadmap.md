@@ -14,7 +14,8 @@
 - [x] Lazy-load Workspace, Community and MCP panel with Suspense.
 - [x] Add Settings mobile drawer/tablet rail; verify shared theme controls.
 - [x] Verify requested views and interactions in browser.
-- [ ] Upgrade recovery, verification and reset account flows with shared success animation.
-- [ ] Add workspace avatar, attachments, typing indicator and scaled device previews.
-- [ ] Upgrade landing/project entrances and audit remaining links.
-- [ ] Run rule tests and verify account/workspace flows on desktop and mobile.
+- [x] Send recovery codes through verification and route new/returning users by build history.
+- [x] Add shared editorial reveals, card lifts and page transitions.
+- [ ] Verify workspace attachments, scaled previews and account flows on desktop and mobile.
+- [x] Complete metadata/link audit and rule tests.
+- [ ] Browser-check the animated pages and recovery flow when credits are available.

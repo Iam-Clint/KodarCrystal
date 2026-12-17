@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { Eye, GitFork, Search } from "lucide-react";
 import { memo, useState } from "react";
+import { Reveal } from "@/components/Reveal";
 
 const tags = ["All", "SaaS", "E-commerce", "Dashboard", "Portfolio", "AI", "Social", "Finance"];
 const projects = Array.from({ length: 12 }).map((_, i) => {
@@ -55,21 +55,18 @@ export default function CommunityFeed() {
         {projects
           .filter((p) => active === "All" || p.category === active)
           .map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
+            <Reveal key={p.title} delay={i * 0.05}>
+              <ProjectCard project={p} />
+            </Reveal>
           ))}
       </div>
     </div>
   );
 }
 
-const ProjectCard = memo(function ProjectCard({ project, index }: { project: typeof projects[number]; index: number }) {
+const ProjectCard = memo(function ProjectCard({ project }: { project: typeof projects[number] }) {
   return (
-          <motion.div
-                        initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.05 }}
-            whileHover={{ y: -4 }}
-            className="surface overflow-hidden rounded-2xl"
-          >
+          <div className="card-lift surface overflow-hidden rounded-2xl">
             <Link to="/workspace" className={`block aspect-[16/10] bg-gradient-to-br ${project.grad}`}>
               <div className="h-full bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.5),transparent_60%)]" />
             </Link>
@@ -83,6 +80,6 @@ const ProjectCard = memo(function ProjectCard({ project, index }: { project: typ
                 <span className="flex items-center gap-1"><GitFork className="h-3 w-3" /> {project.remixes}</span>
               </div>
             </div>
-          </motion.div>
+          </div>
   );
 });

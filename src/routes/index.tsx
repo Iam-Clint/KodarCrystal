@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/Reveal";
 import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowUp, Paperclip, Globe, Sparkles, Heart, Eye, GitFork, Wand2,
@@ -103,20 +104,25 @@ function Landing() {
             Used by builders across Nigeria
           </motion.div>
 
+          <Reveal delay={0}>
           <motion.h1
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: "easeOut", delay: 0.05 }}
             className="mt-6 font-display text-5xl font-normal leading-[1.05] tracking-tight md:text-7xl"
           >
             {['Build', 'something', 'beautiful'].map((word, i) => <motion.span key={word} className={`inline-block ${i === 2 ? 'italic gradient-text' : ''}`} initial={reduced ? false : { y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.4, delay: i * 0.06, ease: 'easeOut' }}>{word}{i < 2 ? '\u00a0' : ''}</motion.span>)}
           </motion.h1>
+          </Reveal>
+          <Reveal delay={0.1}>
           <motion.p
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: "easeOut", delay: 0.1 }}
             className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg"
           >
             Crystal.dev is a prompt to app builder — describe your idea, watch it become a real product.
           </motion.p>
+          </Reveal>
 
           {/* Prompt composer */}
+          <Reveal delay={0.2}>
           <motion.div
             initial={reduced ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: "easeOut", delay: 0.55 }}
             className="mx-auto mt-10 w-full max-w-2xl"
@@ -203,9 +209,10 @@ function Landing() {
 
 
             {/* template chips */}
-            <TemplateChips onSelect={pickTemplate} />
+            <Reveal delay={0.25}><TemplateChips onSelect={pickTemplate} /></Reveal>
 
           </motion.div>
+          </Reveal>
 
           <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
@@ -217,6 +224,7 @@ function Landing() {
       </section>
 
       {/* FROM THE COMMUNITY */}
+      <Reveal>
       <section className="mx-auto max-w-6xl px-4 py-20">
         <div className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:flex sm:justify-between">
           <div>
@@ -229,8 +237,10 @@ function Landing() {
         <CommunityGrid />
 
       </section>
+      </Reveal>
 
       {/* HOW IT WORKS — minimal */}
+      <Reveal>
       <section className="mx-auto max-w-5xl px-4 py-20">
         <div className="grid gap-12 md:grid-cols-3">
           {[
@@ -250,13 +260,16 @@ function Landing() {
           ))}
         </div>
       </section>
+      </Reveal>
 
       {/* CTA */}
+      <Reveal>
       <section className="mx-auto max-w-3xl px-4 pb-24 text-center">
         <h2 className="font-display text-4xl md:text-5xl">Start building <em className="italic gradient-text">today</em></h2>
         <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">Join creators across Nigeria turning ideas into shipped products with Crystal.dev.</p>
         <motion.div initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: 0.15, ease: "easeOut" }}><Button asChild className="mt-6 min-h-11"><Link to="/signup"><Heart className="h-4 w-4" />Start for free</Link></Button></motion.div>
       </section>
+      </Reveal>
 
       <footer className="border-t border-border/60">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 text-xs text-muted-foreground">
